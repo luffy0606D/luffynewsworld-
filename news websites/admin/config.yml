@@ -1,0 +1,93 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "static/images/uploads"
+public_folder: "/images/uploads"
+
+# Enable Netlify Identity widget
+local_backend: false
+
+collections:
+  - name: "news"
+    label: "News"
+    label_singular: "News Post"
+    folder: "content/news"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    editor:
+      preview: false
+    fields:
+      - {
+          label: "Title",
+          name: "title",
+          widget: "string",
+          hint: "The headline of your news article"
+        }
+      - {
+          label: "Publish Date",
+          name: "date",
+          widget: "datetime",
+          format: "YYYY-MM-DDTHH:mm:ssZ",
+          date_format: "DD/MM/YYYY",
+          time_format: "HH:mm",
+          hint: "When this article was published"
+        }
+      - {
+          label: "Category",
+          name: "category",
+          widget: "select",
+          options:
+            [
+              "Breaking News",
+              "World",
+              "Politics",
+              "Technology",
+              "Business",
+              "Sports",
+              "Entertainment",
+              "Science",
+              "Health",
+              "Opinion",
+            ],
+          hint: "Select the news category"
+        }
+      - {
+          label: "Featured Image",
+          name: "featuredImage",
+          widget: "image",
+          required: false,
+          hint: "Main image for the article (recommended: 1200x630px)"
+        }
+      - {
+          label: "Video URL (YouTube Embed)",
+          name: "videoUrl",
+          widget: "string",
+          required: false,
+          pattern:
+            [
+              '^(https?://)?(www\.)?(youtube\.com/embed/|youtu\.be/)[\w\-]+',
+              "Must be a YouTube embed URL (e.g. https://www.youtube.com/embed/VIDEO_ID)",
+            ],
+          hint: "Paste a YouTube embed URL — e.g. https://www.youtube.com/embed/dQw4w9WgXcQ"
+        }
+      - {
+          label: "Excerpt",
+          name: "excerpt",
+          widget: "string",
+          required: false,
+          hint: "Short summary shown on the homepage card (1–2 sentences)"
+        }
+      - {
+          label: "Body",
+          name: "body",
+          widget: "markdown",
+          hint: "The full article content"
+        }
+      - {
+          label: "Featured Post",
+          name: "featured",
+          widget: "boolean",
+          default: false,
+          hint: "Toggle ON to pin this post to the hero slot on the homepage"
+        }

@@ -1,0 +1,12 @@
+[build]
+  publish = "."   # root of repo is the site
+
+# Redirect /admin to the admin panel
+[[redirects]]
+  from = "/admin"
+  to   = "/admin/index.html"
+  status = 200
+
+# Enable Netlify Identity service
+[build.environment]
+  NODE_VERSION = "18"
